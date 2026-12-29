@@ -17,9 +17,9 @@ extension View {
   /// }
   /// ```
   @preconcurrency @MainActor
-  public func alert<Action, Fields: View>(
-    _ item: Binding<Store<AlertState<Action>, Action>?>,
-    @ViewBuilder fields: () -> Fields
+  public func alert<ButtonAction, Actions: View>(
+    _ item: Binding<Store<AlertState<ButtonAction>, ButtonAction>?>,
+    @ViewBuilder actions: () -> Actions
   ) -> some View {
     let store = item.wrappedValue
     let alertState = store?._withState { $0 }
@@ -28,7 +28,7 @@ extension View {
       isPresented: Binding(item),
       presenting: alertState,
       actions: { alertState in
-        fields()
+        actions()
         ForEach(alertState.buttons) { button in
           Button(role: button.role.map(ButtonRole.init)) {
             switch button.action.type {
