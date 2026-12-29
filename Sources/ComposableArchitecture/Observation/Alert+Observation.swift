@@ -4,6 +4,23 @@ extension View {
   /// Presents an alert when a piece of optional state held in a store becomes non-`nil`.
   @preconcurrency @MainActor
   public func alert<Action>(_ item: Binding<Store<AlertState<Action>, Action>?>) -> some View {
+    alert(item) { EmptyView() }
+  }
+
+  /// Presents an alert with additional controls before its buttons.
+  ///
+  /// Bind text fields to the parent feature so editing does not dismiss the alert.
+  ///
+  /// ```swift
+  /// .alert($store.scope(\.alert, action: \.alert)) {
+  ///   TextField("Name", text: $store.draft.sending(\.draftChanged))
+  /// }
+  /// ```
+  @preconcurrency @MainActor
+  public func alert<Action, Fields: View>(
+    _ item: Binding<Store<AlertState<Action>, Action>?>,
+    @ViewBuilder fields: () -> Fields
+  ) -> some View {
     let store = item.wrappedValue
     let alertState = store?._withState { $0 }
     return self.alert(
@@ -11,6 +28,7 @@ extension View {
       isPresented: Binding(item),
       presenting: alertState,
       actions: { alertState in
+        fields()
         ForEach(alertState.buttons) { button in
           Button(role: button.role.map(ButtonRole.init)) {
             switch button.action.type {
