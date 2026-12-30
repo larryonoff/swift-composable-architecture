@@ -11,6 +11,11 @@ extension View {
       isPresented: Binding(item),
       presenting: alertState,
       actions: { alertState in
+        #if os(iOS) || os(macOS) || os(visionOS)
+          if let field = alertState.textField {
+            TextField(field)
+          }
+        #endif
         ForEach(alertState.buttons) { button in
           Button(role: button.role.map(ButtonRole.init)) {
             switch button.action.type {
