@@ -29,6 +29,15 @@
       self.init(state: store.currentState) { _ = $0.map(store.send) }
     }
 
+    #if os(iOS) || os(visionOS)
+      /// Creates an alert that sends the entered text to a scoped store on submission.
+      public convenience init<Action>(
+        store: Store<TextFieldAlertState<Action>, Action>
+      ) {
+        self.init(state: store.currentState) { _ = $0.map(store.send) }
+      }
+    #endif
+
     /// Creates a `UIAlertController` from a ``Store`` focused on confirmation dialog state.
     ///
     /// You can use this API with the `UIViewController.present(item:)` method:

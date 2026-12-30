@@ -1,6 +1,23 @@
 import SwiftUI
 
 extension View {
+  #if os(iOS) || os(macOS) || os(visionOS)
+    /// Presents an alert that sends a single action with the submitted text.
+    ///
+    /// ```swift
+    /// .alert($store.scope(\.$alert, action: \.alert))
+    /// ```
+    @preconcurrency @MainActor
+    public func alert<Action>(
+      _ item: Binding<Store<TextFieldAlertState<Action>, Action>?>
+    ) -> some View {
+      let store = item.wrappedValue
+      return alert(item[alertID: store?.currentState.id]) { action in
+        if let action { store?.send(action) }
+      }
+    }
+  #endif
+
   /// Presents an alert when a piece of optional state held in a store becomes non-`nil`.
   @preconcurrency @MainActor
   public func alert<Action>(_ item: Binding<Store<AlertState<Action>, Action>?>) -> some View {
@@ -79,3 +96,21 @@ extension View {
     )
   }
 }
+
+#if os(iOS) || os(macOS) || os(visionOS)
+  extension Optional {
+    @MainActor
+    subscript<Action>(
+      alertID id: UUID?
+    ) -> TextFieldAlertState<Action>?
+    where Wrapped == Store<TextFieldAlertState<Action>, Action> {
+      get { self?.currentState }
+      set {
+        // A button can synchronously present another alert before SwiftUI dismisses this one.
+        if newValue == nil, let id, self?.currentState.id == id {
+          self = nil
+        }
+      }
+    }
+  }
+#endif

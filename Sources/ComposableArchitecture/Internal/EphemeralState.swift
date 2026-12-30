@@ -18,6 +18,9 @@ extension _EphemeralState {
 extension AlertState: _EphemeralState {}
 
 @_documentation(visibility: private)
+extension TextFieldAlertState: _EphemeralState {}
+
+@_documentation(visibility: private)
 extension ConfirmationDialogState: _EphemeralState {}
 
 @usableFromInline
