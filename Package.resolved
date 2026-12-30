@@ -1,5 +1,5 @@
 {
-  "originHash" : "d3d89b817528c43d360333bc016af7f8023570880d067f1219e4a3cffa30eba4",
+  "originHash" : "3eb0ddbe61861937a8f593c6e672f86348115747731dfefed03906c76e02c9b0",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -112,10 +112,9 @@
     {
       "identity" : "swift-navigation",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/pointfreeco/swift-navigation",
+      "location" : "https://github.com/larryonoff/swift-navigation",
       "state" : {
-        "revision" : "32f35241b8be0719c4c7f00eb27713b1cadb6248",
-        "version" : "2.8.0"
+        "revision" : "249a702c61283cc1a8d620ab1966337983c96bc4"
       }
     },
     {
